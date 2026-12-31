@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://aja090.github.io/sitemap.xml
+Sitemap: https://aseel.design/sitemap.xml
