@@ -1,0 +1,401 @@
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  /* Keep the scrollbar and viewport dimensions while Lenis blocks input. */
+  overflow-y: scroll;
+  overscroll-behavior: none;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/* The intro and the projects share a baseline while the portrait drifts behind the type. */
+.hero {
+  height: 100svh;
+  margin-bottom: 0;
+}
+.heroCanvas {
+  position: relative;
+}
+.hero .marquee {
+  translate: none;
+}
+.hero .portrait {
+  translate: -50% calc(var(--scroll) * 0.22);
+}
+.hero .profession {
+  translate: 0 calc(var(--scroll) * 0.11);
+}
+.hero .location {
+  translate: 0 calc(var(--scroll) * 0.14);
+}
+.routeSheet {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+.routeSheet > span,
+.greetingTrack > span {
+  max-width: 86vw;
+  text-align: center;
+  font-size: clamp(2.1rem, 4.6vw, 5.45rem);
+}
+.routeSheet > span:before,
+.greetingTrack > span:before {
+  flex-shrink: 0;
+}
+.langNotice {
+  pointer-events: none;
+  z-index: 1300;
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+}
+.langNotice span {
+  border-radius: 50px;
+  background: #153f33;
+  color: white;
+  padding: 13px 24px;
+  box-shadow: 0 6px 36px #001c1421;
+  animation: notify 2.65s both;
+}
+/* The mobile header leaves a free slot between the mark and the two controls. */
+@media (max-width: 850px) {
+  .langNotice {
+    inset-inline-start: calc(var(--nav-edge) + 50px);
+    inset-inline-end: calc(var(--nav-edge) + 2 * var(--toggle-size) + 14px);
+    top: var(--nav-safe);
+    bottom: auto;
+    height: var(--nav-height);
+    text-align: center;
+  }
+  .langNotice span {
+    font-size: clamp(.8rem, 3.5vw, .9rem);
+    line-height: 1.35;
+    text-wrap: balance;
+    padding: 5px 9px;
+    box-shadow: none;
+  }
+}
+@keyframes notify {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 9px;
+  }
+  12%,
+  88% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.bar {
+  --header-gap: clamp(14px, 2.1vw, 40px);
+  gap: var(--header-gap);
+  z-index: 75;
+}
+@media (prefers-reduced-motion: reduce) {
+  .langNotice span {
+    animation: none;
+  }
+  .hero .portrait {
+    translate: -50% 0;
+  }
+}
+
+.previewCursor {
+  display: none;
+}
+@media (min-width: 851px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projectAnchor.row { cursor: pointer }
+  .projectAnchor.row[data-view], .projectAnchor.row[data-view] * { cursor: none }
+  .projectAnchor.row > :is(strong,span,svg) {
+    transition: translate .32s cubic-bezier(.56,0,.24,1), opacity .3s ease;
+  }
+  .previewCursor {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 26;
+    pointer-events: none;
+    direction: ltr;
+  }
+  .previewCursor > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform;
+  }
+  .previewWindow {
+    width: min(clamp(268px, 25.5vw, 340px), 53svh);
+    aspect-ratio: 1.15;
+    overflow: hidden;
+    border-radius: 5%;
+    box-shadow: 0 22px 55px -17px #14262547;
+  }
+  .previewTrack {
+    height: 100%;
+  }
+  .previewTrack .plate {
+    height: 100%;
+  }
+  .previewTrack .plate[hidden] { display: none }
+  .previewDisc {
+    width: clamp(57px, 5.2vw, 75px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 8px 22px #10302b24;
+  }
+  .next .peek {
+    margin-top: 12px;
+  }
+  .next:hover strong {
+    opacity: 0.55;
+  }
+  .next strong {
+    transition:
+      opacity 0.42s,
+      translate 0.56s var(--ease),
+      color 0.32s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectAnchor.row {
+    cursor: pointer;
+  }
+}
+
+/* Hareer motion study */
+.s0 {
+  background: radial-gradient(ellipse at 49% 34%, #fcf9ff 4%, #eee5fa 65%, #e5d7f1);
+  height: clamp(408px, 36vw, 560px);
+  isolation: isolate;
+  container-type: inline-size;
+}
+.s0 .quickProduct {
+  position: absolute;
+  inset: 6% 0 31%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.3vw, 16px);
+}
+.s0 .productStart {
+  position: static;
+  translate: none;
+  width: clamp(118px, min(35cqw, 17vh), 190px);
+  height: auto;
+}
+.s0 .productStart img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px #57246b1c);
+}
+.s0 .cartTap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #482362;
+  color: white;
+  padding: 13px 24px;
+  border-radius: 18px;
+  font-weight: 500;
+  min-height: 50px;
+  box-shadow: 0 8px 20px #49246123;
+}
+.parcelBar {
+  position: absolute;
+  bottom: 5%;
+  inset-inline: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: clamp(18px, 5cqw, 30px);
+  background: #43205e;
+  color: white;
+  border-radius: 23px;
+  height: clamp(68px, 13cqw, 88px);
+}
+.carrier {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 2%;
+  width: clamp(104px, 26cqw, 152px);
+  aspect-ratio: 96/78;
+  display: block;
+}
+.carrier img,
+.rabbitMotion,
+.rabbitMotion svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rabbitMotion.loaded + img {
+  visibility: hidden;
+}
+.basketState {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-inline-start: max(96px, 27cqw);
+  font-size: clamp(0.9rem, 2.5cqw, 1.1rem);
+  white-space: nowrap;
+}
+.basketState > span:first-child {
+  font-weight: 500;
+}
+.basketCount {
+  display: grid;
+  align-self: start;
+  line-height: 1.55;
+  color: #e8d9f5;
+  font-size: 0.91em;
+}
+.basketState {
+  height: 1.45em;
+  overflow: hidden;
+}
+.basketGo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+}
+.s0 .badge {
+  top: -3px;
+  background: #fff;
+  color: #43205e;
+  width: 18px;
+  height: 18px;
+  font-size: 0.77rem;
+  font-weight: 500;
+}
+.flightMask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flyingItem {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 122px;
+  height: 122px;
+  object-fit: contain;
+  opacity: 0;
+  transform-origin: center;
+}
+.cartResult,
+.again {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  visibility: hidden;
+}
+.cartResult {
+  top: 22%;
+  font-size: clamp(1.12rem, 4.1cqw, 1.65rem);
+  font-weight: 500;
+  flex-direction: column;
+}
+.confirmIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: #e7d6f5;
+  color: #44215d;
+  border-radius: 50%;
+}
+.again {
+  bottom: 36%;
+  font-size: 1rem;
+  border: 1px solid #48236242;
+  padding: 11px 20px;
+  border-radius: 40px;
+}
+@container (max-width:355px) {
+  .basketState > span:first-child {
+    display: none;
+  }
+}
+.magnetText {
+  display: inline-block;
+}
+.floating {
+  transition:
+    opacity 0.18s,
+    visibility 0.18s;
+}
+.floating.inTheWay:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.motionLab .rowHead {
+  justify-content: flex-start;
+  column-gap: 20px;
+  flex-wrap: wrap;
+}
+.motionLab .guideToggle {
+  margin-inline-start: 0;
+}
+.motionLab .motionText h2 {
+  max-width: 15ch;
+}
+.motion .pageHead {
+  padding-block: clamp(112px, 10vw, 168px) clamp(32px, 4vw, 76px);
+}
+@media (max-width: 600px) {
+  .motion .pageHead {
+    padding-block: 112px 32px;
+  }
+  .motionLab .rowHead {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .s0 {
+    height: clamp(345px, 44svh, 408px);
+  }
+  .motion .transport input {
+    min-width: 0;
+  }
+}

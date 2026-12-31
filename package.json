@@ -1,0 +1,20 @@
+{
+  "name": "aseel-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "release": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "lenis": "1.3.32",
+    "lottie-web": "5.13.0"
+  }
+}

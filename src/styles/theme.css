@@ -1,0 +1,168 @@
+/* Theme changes reveal the new page from the actual control, in either direction. */
+.themeSwitch {
+  display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px;
+  color:inherit; border:1px solid color-mix(in srgb,currentColor 32%,transparent);
+  border-radius:50%; transition:background .2s, border-color .2s;
+}
+.themeSwitch:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 13%,transparent);border-color:currentColor}
+.themeSwitch svg {transition:transform .4s var(--ease)}
+.themeSwitch:hover svg {transform:rotate(-15deg)}
+.themeSwitch:active svg {transform:scale(.8) rotate(24deg)}
+.themeSwitch .sunIcon,html[data-theme=dark] .themeSwitch .moonIcon{display:none}
+html[data-theme=dark] .themeSwitch .sunIcon{display:block}
+.siteBar .themeSwitch{margin-inline-start:calc(12px - var(--header-gap))}
+.drawerTop .themeSwitch {margin-inline-end:10px}
+@media(min-width:851px){.page .siteBar[data-mini=true] .themeSwitch {display:none}}
+@media(max-width:850px){
+  .drawerTop .themeSwitch{display:none}
+  .page .siteBar.bar>.themeSwitch {
+    position:absolute;inset-inline-end:calc(var(--nav-edge) + var(--toggle-size) + 9px);
+    top:calc((var(--nav-height) - var(--toggle-size)) / 2);margin:0;
+    width:var(--toggle-size);height:var(--toggle-size);pointer-events:auto
+  }
+  .home .siteBar[data-mini=false] .themeSwitch {
+    background:#13232055;color:white;border-color:#ffffffad
+  }
+  .page .siteBar.bar > .brand {
+    position:absolute;inset-inline-start:var(--nav-edge);
+    display:flex;justify-content:flex-start;width:46px;height:48px;
+    top:calc((var(--nav-height) - 48px) / 2);pointer-events:auto
+  }
+  .page .siteBar.bar .brand .mark {width:39px}
+  .page .siteBar.bar[data-mini=true] > .brand{
+    visibility:visible;opacity:1;transform:none;pointer-events:auto;color:var(--ink)
+  }
+  .page .siteBar.bar[data-mini=true]{
+    background:color-mix(in srgb,var(--paper) 93%,transparent);
+    box-shadow:0 1px 0 var(--line);
+    backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+    color:var(--ink)
+  }
+  .page .siteBar.bar[data-mini=true] .themeSwitch{color:var(--ink)}
+}
+@media(max-width:850px){
+  .home.page .siteBar.bar > .themeSwitch {
+    width:44px;height:44px;
+    top:calc((var(--nav-height) - 44px) / 2);
+    inset-inline-end:calc(var(--nav-edge) + var(--menu-width) + 7px);
+    border:0;background:transparent;
+  }
+  .home.page .siteBar.bar[data-mini=true] {
+    background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+  }
+  .home.page .siteBar.bar[data-mini=true] > :is(.brand,.themeSwitch) {
+    visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-18px);
+  }
+  .home .siteBar[data-mini=true] ~ .drawer .drawerTop .themeSwitch {display:grid}
+  .home .siteBar .themeSwitch {transition:transform .33s var(--ease),opacity .2s,visibility .2s}
+}
+@media(max-width:370px){
+ .drawerTop .lang{padding-inline:10px}
+ .drawerTop .themeSwitch{margin-inline-end:6px}
+ .drawer .insideBrand svg{width:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .themeSwitch,.themeSwitch svg{transition:none}
+}
+html[data-sweep]::view-transition-group(root){animation:none}
+html[data-sweep]::view-transition-old(root),
+html[data-sweep]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html[data-sweep]::view-transition-new(root){animation:themeDrop .78s cubic-bezier(.53,.04,.23,1) both}
+html[data-sweep]::view-transition,
+html[data-sweep]::view-transition-group(root),
+html[data-sweep]::view-transition-image-pair(root),
+html[data-sweep]::view-transition-old(root),
+html[data-sweep]::view-transition-new(root){pointer-events:none}
+
+/* Fade only glyphs. No page snapshots or transitions of layout properties.
+   The portrait, product media, backgrounds, and controls stay opaque. */
+@media(prefers-reduced-motion:no-preference){
+  .page[data-copy] :is(.siteBar,main,footer) :where(h1,h2,h3,h4,p,a,button,label,summary,dt,dd,time,small,strong,b,bdi,span,.eyebrow,.kicker,.marquee){
+    -webkit-text-fill-color:currentColor;
+    transition-property: -webkit-text-fill-color;
+    transition-duration: .46s;
+    transition-timing-function: ease-out;
+  }
+  .page[data-copy=out] :is(.siteBar,main,footer) :where(h1,h2,h3,h4,p,a,button,label,summary,dt,dd,time,small,strong,b,bdi,span,.eyebrow,.kicker,.marquee){
+    -webkit-text-fill-color:transparent;
+    transition-duration: .2s;
+    transition-timing-function: ease-in-out;
+  }
+}
+@keyframes themeDrop {
+  from{clip-path:circle(0 at var(--theme-x) var(--theme-y))}
+  to{clip-path:circle(var(--theme-radius) at var(--theme-x) var(--theme-y))}
+}
+.themeVeil {
+  position:fixed; inset:0; z-index:2147483646; pointer-events:none; background:var(--paper);
+  animation:themeDrop .46s ease both, themeDissolve .20s ease .46s forwards;
+}
+@keyframes themeDissolve {to{opacity:0}}
+
+/* The palette applies to portfolio surfaces. Product screens keep their original art direction. */
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#101615; --ink:#f2f6f3; --line:#374742; --gray:#bacac3;
+  --green:#9aecc5; --accent:#87e6bc; --surface:#1b2926; --raised:#283934;
+  --dark:#0b100f; --muted:#b7cac2;
+}
+html[data-theme=dark] :focus-visible{outline-color:#adf2d4}
+html[data-theme=dark] .home .heroCanvas {
+  background:radial-gradient(ellipse at 49% 49%,#596e69 0%,#304640 31%,#152724 62%,#08100f 96%);
+}
+html[data-theme=dark] .home .hero .world,
+html[data-theme=dark] .siteBar .menu .menuGlyph {background:#22332f;box-shadow:inset 0 0 0 1px #d0ffe22b}
+@media(min-width:821px){
+  html[data-theme=dark] .home .hero .world:is(:hover,[aria-expanded=true]){background:#165f4e}
+}
+html[data-theme=dark] .siteBar .menu:hover .menuGlyph {background:#165f4e}
+html[data-theme=dark] .page .siteBar .status{background:#96ffc6}
+html[data-theme=dark] .siteBar .lang {color:inherit; border-color:#c1e4d655}
+html[data-theme=dark] .siteBar .lang:hover {color:#132622; background:var(--green)}
+html[data-theme=dark] .drawerBackdrop,
+html[data-theme=dark] .drawerTop .lang{background:#101b19}
+html[data-theme=dark] .home .hero .profession .workJump{--paper:#baf9d9;--ink:#12241f}
+html[data-theme=dark] :is(#availability,#wabox,.skip:focus-visible){background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+html[data-theme=dark] :is(.home .bench,.lab,.systemExamples,.sheet,.specimen) {background:var(--surface);--lip:var(--surface)}
+html[data-theme=dark] .home #contact::before {background:var(--surface)}
+html[data-theme=dark] .home .collection h2#additional,
+html[data-theme=dark] :is(.teamLines details,.scopeItem,.decisionMore)>p,
+html[data-theme=dark] :is(.scopeRows p,.workHeading .layoutBtn,.workHeading .resultCount,.systemTabs button,.testingIntro [aria-live],.eyebrow) {color:var(--muted)}
+html[data-theme=dark] :is(.teamLines details,.decisionMore,.scopeItem) summary:hover,
+html[data-theme=dark] :is(.textAction,.jobRows a,#availability a):hover,
+html[data-theme=dark] .systemTabs button:is(:hover,[aria-selected=true]){color:var(--accent)}
+html[data-theme=dark] :is(.projectOutlet,.quickTour,.moreProjects,.layoutBtn,.choices button,.toggleDark,.switchNotes button,.modeBtn,.guideToggle,.detailControl button){border-color:#d4e6dd52}
+html[data-theme=dark] .project-hareer {--project-ink:#e4bdff;--project-tint:#2a2036;--project-glow:#402951}
+html[data-theme=dark] .project-baity {--project-ink:#a8dcff;--project-tint:#142838;--project-glow:#1d4059}
+html[data-theme=dark] .decisionLinks a {box-shadow:inset 0 -1px #ffffff40}
+html[data-theme=dark] .caseByline > span,
+html[data-theme=dark] :is(.trialParent,.caseByline a){color:#e4bdff}
+html[data-theme=dark] .caseByline a:hover{background:#342341}
+html[data-theme=dark] .caseByline .quickTour,
+html[data-theme=dark] .tryTest{background:#e3c6fc;color:#281437}
+html[data-theme=dark] :is(.caseByline .quickTour,.tryTest):hover {background:#f2e2ff}
+/* The full-cover tour is a transparent hit area. Its visible label has its own surface. */
+html[data-theme=dark] :is(.quickTour:not(:where(.studyCover *)),.cta,.bio .hire .resumeLink,.roundAction,.choices [aria-pressed=true],.choices [aria-current],.layoutBtn[aria-pressed=true],.modeBtn[aria-pressed=true],.toggleDark[aria-pressed=true],.detailControl button[aria-pressed=true],.switchNotes button[aria-pressed=true]){color:#11221c;background-color:var(--mint)}
+html[data-theme=dark] :is(.quickTour:not(:where(.studyCover *)),.bio .hire .resumeLink,.cta,.choices button[aria-pressed=true],.choices [aria-current],.roundAction):hover {background-color:#e2fff2;color:#11221c}
+html[data-theme=dark] .bio .hire .resumeLink bdi{color:#165241}
+html[data-theme=dark] :is(.choices button[aria-pressed=false],.layoutBtn[aria-pressed=false],.toggleDark[aria-pressed=false],.switchNotes button[aria-pressed=false],.guideToggle):hover{background:var(--raised);color:var(--ink)}
+html[data-theme=dark] :is(.switchNotes,.detailControl) button[aria-pressed=true]{background-color:var(--project-ink,var(--mint));color:#171322}
+html[data-theme=dark] .testingIntro .switchNotes button:hover:not([aria-pressed=true]){background:#362642}
+html[data-theme=dark] :is(.detailZoom i,.detailZoom:hover i,.studyShot:hover i,.motionPoster:hover i,.specScreen:hover .shotFrame i,.bench .cardArrow,.viewerNav button:hover,.routeSheet .act) {color:#11221c}
+html[data-theme=dark] .detailZoom i{background:#fff}
+html[data-theme=dark] .viewerNav span{color:#fff}
+html[data-theme=dark] .page .versionNote{background:var(--project-tint,var(--surface))}
+html[data-theme=dark] .systemExamples :is(.typePairs>div,.ruleList>div){background:var(--raised)}
+html[data-theme=dark] .typePairs :is(span,small){color:var(--muted)}
+html[data-theme=dark] .typePairs b{color:#e2c4ff}
+html[data-theme=dark] #contact .contactMethods .linkedin:hover{color:#11221c}
+html[data-theme=dark] .bioPortrait{background:radial-gradient(ellipse at center,#5d6d68,#233733)}
+html[data-theme=dark] :is(.shop,.resultPhone,.exampleSheet,.ratingDemo,.studyPlate,.demoCanvas,.showPhone,.farmPhone,.queryDemo,.specDemo,.plate,.playStage,.hero .workJump,.feature,.trialPhone,.trialResults){
+  color-scheme:light; --paper:#fcfcfa;--ink:#181b1b;--green:#085949;--accent:#056a54;--dark:#191c1d;--line:#d4dbd6;--gray:#52625e;
+}
+html[data-theme=dark] :is(.shop,.resultPhone,.exampleSheet,.studyPlate,.plate){color:#181b1b}
+html[data-theme=dark] .hero .profession .workJump::before{background:#f1fff9}
+html[data-theme=dark] .hero .profession .workJump:hover{color:#11221c}
+html[data-theme=dark] .home .feature.hareer .cta{background:#f0dfff;color:#3c1f53}
+html[data-theme=dark] .home .feature.baity .cta{background:#103854;color:white}
+html[data-theme=dark] .home .feature .cta:hover{background:#fff;color:#242326}

@@ -1,0 +1,490 @@
+.stageCard,
+.threeBox,
+.shop,
+.specimen,
+.jobRows,
+.filterBar {
+  position: relative;
+}
+.guide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 12;
+  pointer-events: none !important;
+  display: block;
+  opacity: 0;
+  filter: drop-shadow(0 3px 4px #0a131c42);
+  width: 34px;
+  height: 37px;
+}
+.guide svg {
+  position: relative;
+  transform-origin: 3px 2px;
+}
+.guide i,
+.guide i:before {
+  position: absolute;
+  border-radius: 100%;
+  width: 47px;
+  height: 47px;
+  left: -21px;
+  top: -21px;
+  border: 2px solid #0e815a;
+  opacity: 0;
+}
+.guide i:before {
+  content: '';
+  display: block;
+  width: 34px;
+  height: 34px;
+  top: 4px;
+  left: 4px;
+  opacity: 0.8;
+  background: #a2ffd76b;
+  border: 2px solid white;
+}
+.guide.tapped svg {
+  animation: tap 0.58s var(--ease);
+}
+.guide.tapped i {
+  animation: ripple 0.63s ease-out;
+}
+[data-pointed]:is(button, summary):not(.model) {
+  animation: previewPress 0.48s var(--ease);
+}
+@keyframes tap {
+  35% {
+    scale: 0.78;
+    rotate: -9deg;
+  }
+  73% {
+    scale: 1.04;
+  }
+}
+@keyframes ripple {
+  0% {
+    opacity: 0;
+    scale: 0.21;
+  }
+  33% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.48;
+  }
+}
+@keyframes previewPress {
+  32% {
+    scale: 0.955;
+  }
+  80% {
+    scale: 1.014;
+  }
+}
+.guideToggle {
+  padding: 8px 14px;
+  min-height: 42px;
+  font-size: 0.92rem;
+}
+.motionLab .rowHead {
+  margin-bottom: 32px;
+}
+.motionLab .split {
+  grid-template-columns: 55% 39%;
+  gap: 6%;
+}
+.motionText p,
+.markLab p {
+  margin-top: 1.3em;
+  max-width: 42ch;
+}
+.motionText strong {
+  display: block;
+  margin-top: 1.25em;
+  font-size: 1.07rem;
+  color: var(--green);
+}
+.motionText .choices {
+  margin-top: 2.1rem;
+}
+.motionText:lang(ar) .choices {
+  justify-content: flex-end;
+}
+.stageCard {
+  background: #171b1c;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.playStage,
+.model {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+}
+.playStage {
+  height: clamp(425px, 39vw, 660px);
+  color: #3e205a;
+}
+.s0 {
+  background: radial-gradient(ellipse at 39% 42%, #f9f4ff, #d7c1e9);
+}
+.s1 {
+  background: radial-gradient(ellipse at 50% 47%, #824da3, #35154d);
+}
+.s2 {
+  background: radial-gradient(ellipse at 50% 50%, #fff4ee, #f9d3cd);
+}
+.act {
+  position: absolute;
+  bottom: 7%;
+  font-size: 1.06rem;
+  background: #301a45;
+  color: #fff;
+  min-width: 9em;
+  box-shadow: 0 5px #170c22;
+  transition:
+    box-shadow 0.3s,
+    translate 0.3s;
+}
+.s1 .act {
+  background: #f2e2fb;
+  color: #341448;
+  box-shadow: 0 5px #ac8fc1;
+}
+.s2 .act {
+  background: #a21f41;
+  box-shadow: 0 5px #73102d;
+}
+.playStage:hover .act {
+  translate: 0 -3px;
+}
+.playStage:active .act {
+  translate: 0 4px;
+  box-shadow: none;
+}
+.productStart,
+.sprite,
+.heart,
+.fleck {
+  position: absolute;
+  top: 39%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.productStart {
+  width: min(51%, 310px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.fly {
+  width: 100%;
+  filter: drop-shadow(0 15px 10px #5c2d6729);
+}
+.destination {
+  position: absolute;
+  inset-inline-end: 7%;
+  top: 8%;
+  display: grid;
+  place-items: center;
+  width: 63px;
+  height: 63px;
+  border-radius: 50%;
+  background: white;
+}
+.badge {
+  position: absolute;
+  inset-inline-end: -3px;
+  top: 0;
+  border-radius: 50%;
+  background: #38154e;
+  color: #fff;
+  width: 23px;
+  height: 23px;
+  font-size: 0.94rem;
+  display: grid;
+  place-items: center;
+}
+.delivered {
+  position: absolute;
+  bottom: 24%;
+  font-size: clamp(1rem, 1.42vw, 1.42rem);
+  font-weight: 500;
+}
+.sprite {
+  width: min(60%, 340px);
+  aspect-ratio: 4/5;
+  background-size: 1000% 600%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+}
+.heart {
+  background: #fff8f1;
+  color: #84233e;
+  border-radius: 50%;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 42px #8f242622;
+}
+.heart svg {
+  stroke-width: 1.2;
+  fill: #fff8f1;
+}
+.fleck {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cb335a;
+  opacity: 0;
+}
+.fleck:nth-of-type(even) {
+  background: #ec8762;
+}
+.transport {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  color: #fff;
+  padding: 14px 22px;
+}
+.transport button,
+.restore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #ffffff1a;
+  border-radius: 30px;
+  min-height: 44px;
+  min-width: 44px;
+}
+.transport input {
+  cursor: ew-resize;
+  accent-color: #9ef5cf;
+  flex: 1;
+  height: 37px;
+}
+.transport output {
+  font-variant-numeric: tabular-nums;
+  min-width: 3rem;
+}
+.markLab {
+  padding: clamp(72px, 7vw, 125px) 0;
+  background: #101d1b;
+  color: #f2fcf7;
+}
+.markLab .kicker {
+  color: #aaf9d9;
+}
+.markLab p {
+  color: #c4dbd2;
+}
+.model {
+  background: radial-gradient(ellipse at 50% 49%, #25574b, #192f2c 68%);
+  height: clamp(370px, 37vw, 640px);
+  border-radius: 32px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.model:active {
+  cursor: grabbing;
+}
+.canvasMount,
+.canvasMount canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mockMark {
+  width: 50%;
+  color: var(--mint);
+  transition: transform 0.52s var(--ease);
+}
+.mockMark svg {
+  width: 100%;
+  filter: drop-shadow(0 8px #0a8169);
+}
+.restore {
+  position: absolute;
+  bottom: 15px;
+  inset-inline-end: 18px;
+  padding: 9px 16px;
+}
+.restore:hover {
+  background: #ffffff2d;
+}
+@media (max-width: 850px) {
+  .motionLab .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+  .playStage {
+    height: clamp(370px, 60vw, 525px);
+  }
+  .sprite {
+    width: min(53%, 290px);
+  }
+  .markLab .split {
+    gap: 36px;
+  }
+  .motionText .choices {
+    margin-top: 1.25rem;
+  }
+  .motionText p {
+    margin-top: 1em;
+  }
+}
+@media (max-width: 600px) {
+  .stageCard,
+  .model {
+    border-radius: 22px;
+  }
+  .transport {
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .playStage {
+    height: 365px;
+  }
+  .destination {
+    width: 48px;
+    height: 48px;
+  }
+  .destination svg {
+    width: 26px;
+  }
+  .sprite {
+    width: min(66%, 202px);
+  }
+  .productStart {
+    width: 61%;
+  }
+  .badge {
+    width: 20px;
+    height: 20px;
+    font-size: 0.84rem;
+  }
+  .act {
+    font-size: 0.96rem;
+    min-height: 45px;
+  }
+  .model {
+    height: 342px;
+  }
+  .motionLab .rowHead {
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .guideToggle {
+    font-size: 0.88rem;
+  }
+  .heart {
+    width: 108px;
+    height: 108px;
+  }
+  .heart svg {
+    width: 66px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide,
+  .guideToggle {
+    display: none;
+  }
+}
+.motionHint {
+  font-size: 1rem;
+  color: var(--green);
+  margin-block-end: 1.45rem;
+  line-height: 1.6;
+}
+@media (hover: none) {
+  .motionHint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motionHint {
+    display: none;
+  }
+}
+/* Named route curtain. CSS also releases the page if JS never loads. */
+.routeSheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: var(--dark);
+  display: grid;
+  place-items: center;
+  color: white;
+  pointer-events: none;
+  will-change: transform;
+}
+.routeSheet:not([data-active]) {
+  animation: failsafe 0.4s 4s forwards;
+}
+@keyframes failsafe {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+.routeSheet > span,
+.greetingTrack > span {
+  display: flex;
+  align-items: center;
+  gap: 0.34em;
+  font-size: clamp(2.5rem, 5.15vw, 6.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.34;
+}
+.routeSheet > span:before,
+.greetingTrack > span:before {
+  content: '';
+  border-radius: 100%;
+  width: 0.156em;
+  aspect-ratio: 1;
+  background: var(--ice);
+}
+@media (prefers-reduced-motion: reduce) {
+  .routeSheet,
+  .projectPointer {
+    display: none !important;
+  }
+  .hero .marquee,
+  .hero .marquee:lang(ar) {
+    font-size: 12vw;
+  }
+  .projectAnchor.next:is(:hover, :focus-visible) strong {
+    translate: none;
+  }
+  .next .peek .plate,
+  .next:is(:hover, :focus-visible) .peek .plate {
+    translate: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caseMedia .plateInner {
+    translate: 0 calc(var(--travel, 0) * 8%);
+  }
+  .next .peek {
+    scale: calc(1 + var(--travel, 0) * 0.12);
+    transform-origin: bottom;
+  }
+  .contactRule {
+    --action-inset: calc(8% + var(--travel, 0) * 12%);
+  }
+  .feature .word,
+  .feature .brandBaity {
+    translate: 0 calc(var(--travel, 0) * -32px);
+  }
+}
