@@ -1,0 +1,39 @@
+name: Migrate the portfolio to aseel.design
+on:
+  push:
+    branches: [aseel-design]
+    paths: ['.github/workflows/domain-move.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: gh-pages
+          path: out
+      - name: Update published URLs and CV, keeping all existing assets
+        run: |
+          set -eu
+          test "$(git -C out rev-parse HEAD)" = '436f3b7208d18ec8a564a0ac2acc5dd942708966'
+          cv=media/cv/Aseel-Alsalmasi-EN.pdf
+          test -f out/.nojekyll
+          test -f out/google83fa18940c2748b6.html
+          grep -q 'https://aseel.design' scripts/release.mjs
+          echo "178363f9ccb7956fe1746688883e070dd480e3e482fc2a5b1a244ed40120e0b7  public/$cv" | sha256sum -c -
+          cp "public/$cv" "out/$cv"
+          git -C out grep -Ilz -F 'https://aja090.github.io' -- '*.html' '*.txt' '*.xml' | (cd out && xargs -0 perl -pi -e 's{https://aja090\.github\.io/}{https://aseel.design/}g')
+          PORTFOLIO_ORIGIN=https://aseel.design PORTFOLIO_PUBLIC=true node scripts/check-release.mjs --public
+          cd out
+          if git grep -l -F 'https://aja090.github.io' -- '*.html' '*.txt' '*.xml' '*.js'; then exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u -- '*.html' '*.txt' '*.xml' "$cv"
+          git diff --cached --stat
+          git commit -m 'Move canonical URLs, hreflang, social cards, sitemap and CV to aseel.design'
+          git push origin HEAD:gh-pages
